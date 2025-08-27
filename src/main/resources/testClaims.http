@@ -1,0 +1,51 @@
+### =========================
+### Test Claims HTTP Client
+### =========================
+
+### 1️⃣ Test GET history pentru mașina cu id=1 (claims seed)
+GET http://localhost:18080/api/cars/1/history
+
+###
+
+### 2️⃣ Test GET history pentru mașina cu id=2 (claims seed)
+GET http://localhost:18080/api/cars/2/history
+
+###
+
+### 3️⃣ Test pozitiv POST /api/cars/1/claims (adaugam o noua dauna)
+POST http://localhost:18080/api/cars/1/claims
+Content-Type: application/json
+
+{
+  "claimDate": "2025-08-27",
+  "description": "Accident minor",
+  "amount": 1500.50
+}
+
+###
+
+### 4️⃣ Test negativ POST /api/cars/1/claims (lipsa claimDate)
+POST http://localhost:18080/api/cars/1/claims
+Content-Type: application/json
+
+{
+  "description": "Accident minor",
+  "amount": 1500.50
+}
+
+###
+
+### 5️⃣ Test negativ POST /api/cars/999/claims (carId inexistent)
+POST http://localhost:18080/api/cars/999/claims
+Content-Type: application/json
+
+{
+  "claimDate": "2025-08-27",
+  "description": "Accident minor",
+  "amount": 1500.50
+}
+
+###
+
+### 6️⃣ Test GET history pentru masina inexistenta
+GET http://localhost:18080/api/cars/999/history
